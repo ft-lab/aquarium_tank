@@ -6,7 +6,9 @@ A real-time three.js scene of a coelacanth cruising slowly through a large aquar
 
 This project was vibe-coded with Claude Opus 5.6: a person directed the work in conversation, and the model wrote the code and documentation.
 
-**[View the live demo](../../deployments/github-pages)** (choose the latest deployment to open the page). A computer with a dedicated GPU is recommended, and the first load takes about 30 seconds.
+**[View the live demo](https://ft-lab.github.io/aquarium_tank/)**
+
+A computer with a dedicated GPU is recommended, and the first load takes about 30 seconds.
 
 ## Features
 
@@ -24,6 +26,8 @@ This project was vibe-coded with Claude Opus 5.6: a person directed the work in 
 You need Node.js (20.19 or later in the 20.x line, or 22.12 or later) and a browser with WebGL 2.
 
 ```shell
+git clone https://github.com/ft-lab/aquarium_tank.git
+cd aquarium_tank
 npm install
 npm run dev
 ```
