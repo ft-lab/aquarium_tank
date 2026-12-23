@@ -2,6 +2,7 @@
   "name": "aquarium-tank",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "description": "A coelacanth swimming slowly through an aquarium in a dimly lit museum (three.js)",
   "scripts": {

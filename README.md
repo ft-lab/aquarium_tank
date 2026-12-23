@@ -2,7 +2,7 @@
 
 ![A coelacanth swimming through a planted museum aquarium](docs/preview.jpg)
 
-A real-time three.js scene of a coelacanth cruising slowly through a large aquarium in a dimly lit museum. Everything is generated in code: the meshes, the textures and the animation. No model or image files are loaded.
+A real-time [three.js](https://threejs.org/) scene of a coelacanth cruising slowly through a large aquarium in a dimly lit museum. Everything is generated in code: the meshes, the textures and the animation. No model or image files are loaded.
 
 This project was vibe-coded with Claude Opus 5.6: a person directed the work in conversation, and the model wrote the code and documentation.
 
@@ -20,6 +20,11 @@ A computer with a dedicated GPU is recommended, and the first load takes about 3
 | Fins and scales | Soil and gravel |
 |---|---|
 | ![Close-up of the coelacanth](docs/preview_coelacanth.jpg) | ![Gravel, rocks and carpet plants](docs/preview_gravel.jpg) |
+
+## Built with
+
+- [three.js](https://threejs.org/) for WebGL rendering, with custom GLSL shaders for the water, caustics, textures and post-processing
+- [Vite](https://vite.dev/) for the development server and the production build
 
 ## Getting started
 
@@ -67,3 +72,7 @@ See the [usage guide](docs/usage.md) for the preset details, publishing steps an
 
 - [Usage guide](docs/usage.md): running, controls, quality settings, building and troubleshooting
 - [Coelacanth research notes](docs/coelacanth.md): shape, movement and ecology, with sources
+
+## License
+
+Released under the [MIT License](LICENSE). three.js is also distributed under the MIT License.
