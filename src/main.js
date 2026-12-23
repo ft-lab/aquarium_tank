@@ -5,6 +5,7 @@ import { Caustics } from './render/caustics.js';
 import { shared } from './render/materials.js';
 import { flushBakes } from './textures/bake.js';
 import { Pipeline } from './render/pipeline.js';
+import { AdaptiveResolution } from './render/resolution.js';
 import { Coelacanth } from './scene/coelacanth.js';
 import { SmallFish } from './scene/smallfish.js';
 import { createPlants } from './scene/plants.js';
@@ -160,16 +161,17 @@ async function init() {
   // Settle the shadows and shaders in the first frame before showing the scene
   await stage('Adjusting the lighting', () => step(1 / 60));
 
-  // Lower the render resolution automatically on slow machines
-  let acc = 0, n = 0, last = performance.now();
+  // Adjust the render resolution to the speed of the machine
+  const resolution = new AdaptiveResolution();
+  document.addEventListener('visibilitychange', () => resolution.restart());
+  if (DEBUG) window.__aq.resolution = resolution;
+  let last = performance.now();
   renderer.setAnimationLoop((now) => {
     const raw = (now - last) / 1000;
     last = now;
-    if (raw < 0.25) { acc += raw; n++; }
-    if (n >= 90) {
-      const ms = (acc / n) * 1000;
-      if (ms > 27 && pipe.scale > 0.5) { pipe.scale = Math.max(0.5, pipe.scale * 0.85); resize(); }
-      acc = n = 0;
+    if (resolution.frame(raw)) {
+      pipe.scale = resolution.scale;
+      resize();
     }
     step(Math.min(raw, 0.05));
   });

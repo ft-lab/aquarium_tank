@@ -52,7 +52,7 @@ The first load takes about 30 seconds while the shaders compile. Later loads tak
 
 ## Quality settings
 
-The default is `high`. If the scene runs slowly, add `?quality=medium` or `?quality=low` to the URL. The render resolution also drops automatically when the frame rate is low.
+The default is `high`. If the scene runs slowly, add `?quality=medium` or `?quality=low` to the URL. The render resolution also adjusts automatically: it drops when the frame rate is low and recovers when there is room.
 
 On an NVIDIA RTX A5000, `high` runs at close to 60 fps at 1920×1080.
 

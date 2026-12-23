@@ -66,7 +66,9 @@ Add `quality` to the URL to choose a preset:
 | Depth of field | Off | On | On |
 | Plant and gravel density | 55% | 80% | 100% |
 
-If frames take longer than about 27 ms on average, the scene also lowers its render resolution step by step, down to half. It does not raise it again until you reload the page.
+If frames take longer than about 27 ms on average, the scene also lowers its render resolution step by step, down to half. When frames become fast again, it raises the resolution back in steps, starting after about 6 seconds. If a higher resolution turns out to be too slow, it steps back down and waits longer before the next attempt.
+
+If lowering the resolution does not help, for example because the browser limits the frame rate to save power, the scene restores the previous resolution.
 
 The presets are defined in `src/config.js`.
 
