@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# Reference photos (not for redistribution)
+ref_images/
+
+# Local tool and editor settings
+.claude/
+CLAUDE.local.md
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

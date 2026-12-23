@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coelacanth Aquarium</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23081820'/%3E%3Cpath d='M4 16c5-7 13-7 18 0l6-5v10l-6-5c-5 7-13 7-18 0z' fill='%2378a8bd'/%3E%3C/svg%3E" />
+  <style>
+    html, body { margin: 0; height: 100%; background: #020304; overflow: hidden; }
+    #view { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: grab; }
+    #view:active { cursor: grabbing; }
+    #caption { position: fixed; left: 32px; bottom: 28px; color: #d5dee1; font-family: Georgia, "Times New Roman", serif; pointer-events: none; text-shadow: 0 1px 12px #000; transition: opacity .8s; }
+    #caption h1 { margin: 0; font-size: 21px; font-weight: 500; letter-spacing: .04em; }
+    #caption p { margin: 6px 0 0; font: 12px/1.7 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #9fb0b7; }
+    #caption i { font-family: Georgia, serif; font-size: 13px; }
+    .clean #caption { opacity: 0; }
+    #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #020304; color: #8ea3ab; font: 14px "Segoe UI", "Helvetica Neue", Arial, sans-serif; letter-spacing: .03em; transition: opacity 1.8s ease; }
+    #loading.done { opacity: 0; pointer-events: none; }
+    @media (max-width: 600px) { #caption { left: 18px; bottom: 16px; } }
+  </style>
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="caption">
+    <h1>Coelacanth</h1>
+    <p><i>Latimeria chalumnae</i></p>
+    <p>Drag: orbit / Wheel: zoom / Space: auto camera / F: full screen / H: hide text</p>
+  </div>
+  <div id="loading"><div id="status">Loading</div></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
